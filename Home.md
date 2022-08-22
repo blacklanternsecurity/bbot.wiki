@@ -188,7 +188,8 @@ Clone BBOT and set up a developent environment with Poetry:
 ~~~bash
 git clone git@github.com:blacklanternsecurity/bbot.git && cd bbot
 
-pip install poetry
+# install poetry
+curl -sSL https://install.python-poetry.org | python3 -
 poetry shell
 poetry install
 
