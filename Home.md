@@ -6,7 +6,7 @@ Prerequisites:
 - Python 3.9 or newer MUST be installed
 - `pipx` is recommended as an alternative to `pip` because it installs BBOT in its own Python environment.
 
-Troubleshooting:
+### Troubleshooting
 - `Fatal error from pip prevented installation.`
 - `ERROR: No matching distribution found for bbot`
 - `bash: /home/user/.local/bin/bbot: /home/user/.local/pipx/venvs/bbot/bin/python: bad interpreter`
