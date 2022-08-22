@@ -207,7 +207,7 @@ class MyModule(BaseModule):
             self.emit_event(ip, "IP_ADDRESS", source=event)
 ~~~
 
-## Feature: Dependency Handling
+### Module Dependencies
 
 BBOT automates module dependencies with **Ansible**. If your module has external dependencies (including pip dependencies), you can specify them in the `deps_*` attributes of your module.
 
@@ -237,7 +237,7 @@ class MyModule(BaseModule):
     ]
 ~~~
 
-## Module helpers
+### Module helpers
 Modules have easy access to scan information (via `self.scan`) and helper functions (via `self.helpers`):
 ~~~python
 # Access scan target:
@@ -318,7 +318,7 @@ pytest --disable-warnings --log-cli-level=ERROR -k test_modules
 black .
 ~~~
 
-## Adding a dependency
+## Adding a Python dependency
 ~~~
 1. poetry add <package>
 ~~~
