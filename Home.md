@@ -62,7 +62,7 @@ len(scan.target) # --> 257
 scan.start()
 ~~~
 
-## The `httpx` Module
+# Note on the `httpx` Module
 
 Running a BBOT scan is as simple as specifying a target and a list of modules.
 
