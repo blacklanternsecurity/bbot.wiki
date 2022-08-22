@@ -1,4 +1,3 @@
-# Installation
 ~~~bash
 pipx install bbot
 ~~~
