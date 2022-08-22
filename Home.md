@@ -44,3 +44,11 @@ bbot -m naabu httpx gowitness --name my_scan --output-dir . -t evilcorp.com 1.2.
 # web spider (search for emails, etc.)
 bbot -m httpx -c web_spider_distance=2 -t www.evilcorp.com
 ~~~
+
+## Note on the `httpx` Module
+
+Running a BBOT scan is as simple as specifying a target and a list of modules.
+
+However there is **one module** that's **especially important**, and that's `httpx`. BBOT's `httpx` module is the core of its web capability and used heavily by other modules. `httpx` is responsible for visiting webpages and verifying the validity of URLS. For this reason, if you want to run any web-related module, e.g. `wappalyzer`, `gowitness`, `nuclei`, etc., you'll need to enable `httpx` as well.
+
+`httpx` is especially powerful because it enables other BBOT modules (like `excavate`) to passively parse web pages for goodies like cleartext passwords, emails, subdomains, etc.
