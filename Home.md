@@ -306,7 +306,7 @@ self.helpers.word_cloud.mutations("www")
 """
 ~~~
 
-## Run tests
+## Run Tests
 ~~~bash
 # run tests
 bbot/test/run_tests.sh
@@ -318,7 +318,7 @@ pytest --disable-warnings --log-cli-level=ERROR -k test_modules
 black .
 ~~~
 
-## Adding a Python dependency
+## Adding a Python Dependency
 ~~~
 1. poetry add <package>
 ~~~
