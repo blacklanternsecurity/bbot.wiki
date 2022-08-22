@@ -178,7 +178,7 @@ poetry install
 bbot --help
 ~~~
 
-## Writing modules
+## Writing Modules
 Writing a module is easy and requires only a basic understanding of Python. It consists of a few steps:
 
 1. Create a new `.py` file in `bbot/modules`
@@ -237,7 +237,7 @@ class MyModule(BaseModule):
     ]
 ~~~
 
-### Module helpers
+### Module Helpers
 Modules have easy access to scan information (via `self.scan`) and helper functions (via `self.helpers`):
 ~~~python
 # Access scan target:
