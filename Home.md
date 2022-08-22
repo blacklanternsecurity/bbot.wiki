@@ -162,3 +162,163 @@ interactsh_server: null
 interactsh_token: null
 interactsh_disable: false
 ~~~
+
+# Devving on BBOT
+
+## Installation
+
+Clone BBOT and set up a developent environment with Poetry:
+~~~bash
+git clone git@github.com:blacklanternsecurity/bbot.git && cd bbot
+
+pip install poetry
+poetry shell
+poetry install
+
+bbot --help
+~~~
+
+## Writing modules
+Writing a module is easy and requires only a basic understanding of Python. It consists of a few steps:
+
+1. Create a new `.py` file in `bbot/modules`
+1. At the top of the file, import `BaseModule`
+1. Declare a class that inherits from `BaseModule`
+    - the class must have the same name as your file (case-insensitive)
+1. Define (via `watched_events` and `produced_events`) what types of events your module consumes
+1. Define (via `flags`) whether your module is `active` or `passive`
+1. Override `.handle_event()`
+    - this is where you put your custom code
+
+Here is a simple example of a working module (`bbot/modules/mymodule.py`):
+~~~python
+from bbot.modules.base import BaseModule
+
+class MyModule(BaseModule):
+    """
+    Reverse-resolve DNS_NAMEs
+    """
+    watched_events = ["DNS_NAME"]
+    produced_events = ["IP_ADDRESS"]
+    flags = ["passive"]
+
+    def handle_event(self, event):
+        for ip in self.helpers.resolve(event.data):
+            self.emit_event(ip, "IP_ADDRESS", source=event)
+~~~
+
+## Feature: Dependency Handling
+
+BBOT automates module dependencies with **Ansible**. If your module has external dependencies (including pip dependencies), you can specify them in the `deps_*` attributes of your module.
+
+~~~python
+class MyModule(BaseModule):
+    ...
+    deps_pip = ["beautifulsoup4"]
+    deps_apt = ["chromium-browser"]
+    deps_ansible = [
+        {
+            "name": "Download massdns source code",
+            "git": {
+                "repo": "https://github.com/blechschmidt/massdns.git",
+                "dest": "{BBOT_TEMP}/massdns",
+                "single_branch": True,
+                "version": "master",
+            },
+        },
+        {
+            "name": "Build massdns",
+            "command": {"chdir": "{BBOT_TEMP}/massdns", "cmd": "make", "creates": "{BBOT_TEMP}/massdns/bin/massdns"},
+        },
+        {
+            "name": "Install massdns",
+            "copy": {"src": "{BBOT_TEMP}/massdns/bin/massdns", "dest": "{BBOT_TOOLS}/", "mode": "u+x,g+x,o+x"},
+        },
+    ]
+~~~
+
+## Module helpers
+Modules have easy access to scan information (via `self.scan`) and helper functions (via `self.helpers`):
+~~~python
+# Access scan target:
+if event in self.scan.target:
+    self.info(f"{event} is part of target!")
+
+# Use a helper function
+if not self.helpers.is_domain(event.data):
+    self.warning(f"{event} is not a domain.")
+
+# Access module config
+if not self.config.api_key:
+    self.error(f"No API key specified for module {self.name}!")
+
+# Make a DNS query
+mx_records = self.helpers.resolve("evilcorp.com", type="mx")
+
+# Make a web request
+response = self.helpers.request("https://evilcorp.com")
+
+# Download a file
+filename = self.helpers.download("https://example.com/test.pdf", cache_hrs=720)
+
+# Download a wordlist
+filename = self.helpers.wordlist("https://example.com/wordlist.txt", lines=1000)
+filename = self.helpers.wordlist("/tmp/wordlist.txt", lines=1000)
+
+# Reverse resolve IP
+ptrs = self.helpers.resolve("8.8.8.8")
+
+# Execute a shell command
+process = self.helpers.run(["ls", "-lah"])
+log.info(process.stdout)
+
+# Use the shared thread pool
+# limit threads by setting self.config.max_threads
+futures = {}
+for url in urls:
+    future = self.submit_task(self.helpers.request, url)
+    futures[future] = url
+
+for future in self.helpers.as_completed(futures):
+    url = futures[future]
+    response = future.result()
+    if getattr(response, "status_code", 0) == 200:
+        log.success(f"Found URL: {url}")
+
+# Access the global word cloud
+# The word cloud contains commonly-encountered words from the scan
+# These words come from dns names, etc., and you can use them for 
+# smart brute-forcing of subdomains, vhosts, storage buckets, etc.
+self.helpers.word_cloud
+# {"www": 1, black": 3, "lantern": 1, "security": 1, ...}
+self.helpers.word_cloud.modifiers()
+# {"1", "2", "3", "dev", "api", "test", "qa", ...}
+self.helpers.word_cloud.mutations("www")
+"""
+[
+    ("www", "dev"),
+    ("dev", "www"),
+    ("www", "api"),
+    ("api", "www"),
+    ("www", "1"),
+    ("1", "www")
+]
+"""
+~~~
+
+## Run tests
+~~~bash
+# run tests
+bbot/test/run_tests.sh
+
+# re-run a specific test
+pytest --disable-warnings --log-cli-level=ERROR -k test_modules
+
+# format with black
+black .
+~~~
+
+## Adding a dependency
+~~~
+1. poetry add <package>
+~~~
