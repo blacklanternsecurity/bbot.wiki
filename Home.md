@@ -45,7 +45,7 @@ bbot -m naabu httpx gowitness --name my_scan --output-dir . -t evilcorp.com 1.2.
 bbot -m httpx -c web_spider_distance=2 -t www.evilcorp.com
 ~~~
 
-## Note on the `httpx` Module
+## The `httpx` Module
 
 Running a BBOT scan is as simple as specifying a target and a list of modules.
 
