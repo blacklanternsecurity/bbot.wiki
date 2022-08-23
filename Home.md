@@ -72,6 +72,11 @@ However there is **one module** that's **especially important**, and that's `htt
 
 # YAML Config
 
+Loaded in this order (each config can override the one before it):
+1. `~/.config/bbot/defaults.yml`
+1. `~/.config/bbot/bbot.yml` <-- Use this one as your main config
+1. `~/.config/bbot/secrets.yml` <-- Use this one for sensitive stuff like API keys
+1. command line (via `--config`)
 
 ~~~yaml
 ### BASIC OPTIONS ###
