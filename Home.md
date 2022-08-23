@@ -340,3 +340,8 @@ black .
 ~~~
 1. poetry add <package>
 ~~~
+
+# Troubleshooting
+
+## `ModuleNotFoundError`
+If you run into a `ModuleNotFoundError`, try running your `bbot` command again with `--force-deps`. This will repair your modules' Python dependencies.
