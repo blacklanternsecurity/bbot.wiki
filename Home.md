@@ -30,7 +30,9 @@ bbot --help
 ### Module Playground
 The [BBOT Module Playground](https://github.com/blacklanternsecurity/bbot-module-playground) is a separate GitHub repository for modules that aren't included in the main scanner but that may be useful in certain situations, or as inspiration for module devs.
 
-To install modules from the Module Playground, clone the module playground into your BBOT installation directory (`modules/playground`). For example, if you installed BBOT with `pipx`:
+To install modules from the Module Playground, clone the module playground into your BBOT installation directory (`modules/playground`).
+
+If you installed BBOT with `pipx`:
 ~~~bash
 git clone https://github.com/blacklanternsecurity/bbot-module-playground ~/.local/pipx/venvs/bbot/lib/python3.10/site-packages/bbot/modules/playground
 ~~~
