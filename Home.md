@@ -196,19 +196,20 @@ interactsh_disable: false
 # Devving on BBOT
 
 ## Installation
-
-Clone BBOT and set up a developent environment with Poetry:
+- Fork [BBOT](https://github.com/blacklanternsecurity/bbot) on GitHub
+- Clone your BBOT fork and set up a development environment with Poetry:
 ~~~bash
-# --recursive will also clone the BBOT Module Playground into bbot/modules/playground
-git clone --recursive git@github.com:blacklanternsecurity/bbot.git && cd bbot
+# --recurse-submodules will also clone the BBOT Module Playground into bbot/modules/playground
+git clone --recurse-submodules git@github.com:<your_username>/bbot.git && cd bbot
 
 # install poetry
 curl -sSL https://install.python-poetry.org | python3 -
-poetry shell
 poetry install
+poetry shell
 
 bbot --help
 ~~~
+- Commit and push your changes, and create a pull request to the main BBOT repo.
 
 ## Writing Modules
 Writing a module is easy and requires only a basic understanding of Python. It consists of a few steps:
