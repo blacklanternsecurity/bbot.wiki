@@ -4,7 +4,7 @@ BBOT loads its config in this order (each one can override the one before it):
 1. `~/.config/bbot/secrets.yml` <-- Use this one for sensitive stuff like API keys
 1. command line (via `--config`)
 
-## [defaults.yml](bbot/defaults.yml)
+## [defaults.yml](https://github.com/blacklanternsecurity/bbot/blob/stable/bbot/defaults.yml)
 
 ~~~yaml
 ### BASIC OPTIONS ###
