@@ -23,7 +23,6 @@ from bbot.scanner import Scanner
 # this will prompt for a sudo password on first run
 # if you prefer, you can export BBOT_SUDO_PASS instead
 scan = Scanner("evilcorp.com", "1.2.3.0/24", modules=["naabu"], output_modules=["json"])
-
 scan.start()
 ~~~
 
