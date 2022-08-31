@@ -24,11 +24,6 @@ from bbot.scanner import Scanner
 # if you prefer, you can export BBOT_SUDO_PASS instead
 scan = Scanner("evilcorp.com", "1.2.3.0/24", modules=["naabu"], output_modules=["http"])
 
-len(scan.target) # --> 257
-"1.2.3.4" in scan.target # --> True
-"4.3.2.1" in scan.target # --> False
-"www.evilcorp.com" in scan.target # --> True
-
 scan.start()
 ~~~
 
