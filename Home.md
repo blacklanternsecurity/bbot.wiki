@@ -373,7 +373,7 @@ self.helpers.word_cloud.mutations("www")
 """
 ~~~
 
-## Run Tests
+## Running Tests
 ~~~bash
 # run tests
 bbot/test/run_tests.sh
