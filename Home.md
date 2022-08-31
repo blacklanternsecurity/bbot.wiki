@@ -82,14 +82,14 @@ However there is **one module** that's **especially important**, and that's `htt
 
 # Tips and Tricks
 
-## Only show in-scope items
+## Only Show In-scope Items
 By default, BBOT outputs data up to 1 hop away from the main target. If you only want to see in-scope items, you can either grep the output for the `in-scope` tag, or you can change `scope_report_distance` to `0` in the config.
 ~~~bash
 # -c scope_report_distance=0 overrides that same value in ~/.config/bbot.yml
 bbot -f subdomain-enum -t evilcorp.com -c scope_report_distance=0
 ~~~
 
-## Speed up scans by disabling DNS resolution
+## Speed Up Scans By Disabling DNS Resolution
 In cases where you already have a list of discovered targets (e.g. URLs), you may want to speed up the scan by skipping BBOT's DNS resolution. You can do this by setting `dns_resolution` to `false`.
 ~~~bash
 bbot -m httpx gowitness wappalyzer -t urls.txt -c dns_resolution=false
@@ -108,12 +108,10 @@ Loaded in this order (each config can override the one before it):
 
 # BBOT working directory
 home: ~/.bbot
-# How far out from the main scope to search
-scope_search_distance: 1
 # Don't output events that are further than this from the main scope
 scope_report_distance: 1
-# How far out from the main scope to resolve DNS names / IPs
-scope_dns_search_distance: 2
+# Generate new DNS_NAME and IP_ADDRESS events through DNS resolution
+dns_resolution: true
 # Limit the number of BBOT threads
 max_threads: 20
 # Limit the number of DNS threads
@@ -124,12 +122,18 @@ max_brute_forcers: 2
 
 ### ADVANCED OPTIONS ###
 
+# How far out from the main scope to search
+scope_search_distance: 1
+# How far out from the main scope to resolve DNS names / IPs
+scope_dns_search_distance: 2
+
 # Infer certain events from others, e.g. IPs from IP ranges, DNS_NAMEs from URLs, etc.
 speculate: True
 # Passively search event data for URLs, hostnames, emails, etc.
 excavate: True
 # Summarize activity at the end of a scan
 aggregate: True
+
 # HTTP proxy
 http_proxy: 
 # HTTP timeout (for Python requests; API calls, etc.)
@@ -142,8 +146,6 @@ http_debug: false
 web_spider_distance: 0
 # Set the maximum directory depth for the web spider
 web_spider_depth: 1
-# Generate new DNS_NAME and IP_ADDRESS events through DNS resolution
-dns_resolution: true
 # DNS query timeout
 dns_timeout: 10
 # Disable BBOT's smart DNS wildcard handling for select domains
@@ -208,6 +210,7 @@ agent_token: ''
 interactsh_server: null
 interactsh_token: null
 interactsh_disable: false
+
 ~~~
 
 # Devving on BBOT
@@ -377,3 +380,13 @@ black .
 
 ## `ModuleNotFoundError`
 If you run into a `ModuleNotFoundError`, try running your `bbot` command again with `--force-deps`. This will repair your modules' Python dependencies.
+
+## Regenerate Config
+BBOT is updated frequently, so as a troubleshooting step it is sometimes useful to clear out your older configs and let BBOT generate new ones. This will ensure that new defaults are property updated, etc.
+~~~bash
+# make a backup of the old configs
+mv ~/.config/bbot ~/.config/bbot.bak
+
+# generate new configs
+bbot --help
+~~~
