@@ -1,5 +1,4 @@
-## v1.0.3.696
-September 27, 2022
+## v1.0.3.696 - September 27, 2022
 
 **Changes**:
 
