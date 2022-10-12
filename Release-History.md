@@ -1,4 +1,23 @@
-## v1.0.3.696 - September 27, 2022
+## v1.0.3.775
+October 12, 2022
+
+**Changes**:
+
+- Tag URL events with the corresponding IP address
+- Automatic docker hub publishing
+- Added `retries` option for httpx module
+- Added `asset_inventory` output module
+- Improvements to nuclei module
+- Avoid unnecessary failed sudo attempts during dependency install
+- Improved Python API
+- Added AnubisDB module
+- Various bugfixes
+- Add examples to `--help` output
+- Reduce annoying warnings on free API modules
+- Update iis_shortnames .jar dependency
+
+## v1.0.3.696
+September 27, 2022
 
 **Changes**:
 
