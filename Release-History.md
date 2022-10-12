@@ -3,7 +3,7 @@ October 12, 2022
 
 **Changes**:
 
-- Tag URL events with the corresponding IP address
+- Tag URL events with their corresponding IP address
 - Automatic docker hub publishing
 - Added `retries` option for httpx module
 - Added `asset_inventory` output module
