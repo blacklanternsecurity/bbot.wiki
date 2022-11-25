@@ -263,7 +263,7 @@ from bbot.modules.base import BaseModule
 
 class MyModule(BaseModule):
     """
-    Reverse-resolve DNS_NAMEs
+    Resolve DNS_NAMEs
     """
     watched_events = ["DNS_NAME"]
     produced_events = ["IP_ADDRESS"]
