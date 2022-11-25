@@ -110,7 +110,7 @@ bbot -m httpx gowitness wappalyzer -t urls.txt -c dns_resolution=false
 # YAML Config Reference
 
 BBOT loads its config in this order (each one can override the one before it):
-1. `~/.config/bbot/defaults.yml`
+1. `<installation_dir>/bbot/defaults.yml`
 1. `~/.config/bbot/bbot.yml` <-- Use this one as your main config
 1. `~/.config/bbot/secrets.yml` <-- Use this one for sensitive stuff like API keys
 1. command line (via `--config`)
