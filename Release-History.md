@@ -40,22 +40,27 @@ December 15, 2022
 
 **Changes**:
 
+8 new modules, 138 commits.
+
 New Modules:
-    - badsecrets (! stay tuned for blog post !)
-    - Storage buckets:
-        - Azure
-        - GCP
-        - AWS
-        - DigitalOcean
-    - ipstack (geolocation)
-    - BeVigil
-    - ASN (rewrite)
+
+- badsecrets (! stay tuned for blog post !)
+- Storage buckets:
+    - Azure
+    - GCP
+    - AWS
+    - DigitalOcean
+- ipstack (geolocation)
+- BeVigil
+- ASN (rewrite)
+
 New Features:
-    - Colored vulnerabilities on CLI
-    - Log full nuclei output
-    - Various bugfixes
-    - Better handling of:
-        - DNS wildcards
-        - Infinite DNS-record chains
-        - Infinite HTTP redirects
-    - Improved module tests
+
+- Colored vulnerabilities on CLI
+- Log full nuclei output
+- Various bugfixes
+- Better handling of:
+    - DNS wildcards
+    - Infinite DNS-record chains
+    - Infinite HTTP redirects
+- Improved module tests
