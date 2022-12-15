@@ -34,3 +34,28 @@ September 27, 2022
 - Improved excavate hostname extraction
 - Added command-line option for installing all dependencies
 - Improved gowitness dependency install, improved tests
+
+## v1.0.4.922
+December 15, 2022
+
+**Changes**:
+
+New Modules:
+    - badsecrets (! stay tuned for blog post !)
+    - Storage buckets:
+        - Azure
+        - GCP
+        - AWS
+        - DigitalOcean
+    - ipstack (geolocation)
+    - BeVigil
+    - ASN (rewrite)
+New Features:
+    - Colored vulnerabilities on CLI
+    - Log full nuclei output
+    - Various bugfixes
+    - Better handling of:
+        - DNS wildcards
+        - Infinite DNS-record chains
+        - Infinite HTTP redirects
+    - Improved module tests
