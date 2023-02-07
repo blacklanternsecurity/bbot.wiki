@@ -94,7 +94,7 @@ However there is **one module** that's **especially important**, and that's `htt
 
 # Tips and Tricks
 
-## Change verbosity during scan
+## Change Verbosity During Scan
 Press enter during a BBOT scan to change the log level. This will allow you to see debugging messages, etc.
 
 ## Only Show In-scope Items
