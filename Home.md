@@ -94,6 +94,9 @@ However there is **one module** that's **especially important**, and that's `htt
 
 # Tips and Tricks
 
+## Change verbosity during scan
+Press enter during a BBOT scan to change the log level. This will allow you to see debugging messages, etc.
+
 ## Only Show In-scope Items
 By default, BBOT outputs data up to 1 hop away from the main target. If you only want to see in-scope items, you can either grep the output for the `in-scope` tag, or you can change `scope_report_distance` to `0` in the config.
 ~~~bash
