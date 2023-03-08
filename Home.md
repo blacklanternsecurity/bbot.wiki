@@ -247,23 +247,29 @@ class MyModule(BaseModule):
     ...
     deps_pip = ["beautifulsoup4"]
     deps_apt = ["chromium-browser"]
-    deps_ansible = [
+        deps_ansible = [
+        {
+            "name": "install dev tools",
+            "package": {"name": ["gcc", "git", "make"], "state": "present"},
+            "become": True,
+            "ignore_errors": True,
+        },
         {
             "name": "Download massdns source code",
             "git": {
                 "repo": "https://github.com/blechschmidt/massdns.git",
-                "dest": "{BBOT_TEMP}/massdns",
+                "dest": "#{BBOT_TEMP}/massdns",
                 "single_branch": True,
                 "version": "master",
             },
         },
         {
             "name": "Build massdns",
-            "command": {"chdir": "{BBOT_TEMP}/massdns", "cmd": "make", "creates": "{BBOT_TEMP}/massdns/bin/massdns"},
+            "command": {"chdir": "#{BBOT_TEMP}/massdns", "cmd": "make", "creates": "#{BBOT_TEMP}/massdns/bin/massdns"},
         },
         {
             "name": "Install massdns",
-            "copy": {"src": "{BBOT_TEMP}/massdns/bin/massdns", "dest": "{BBOT_TOOLS}/", "mode": "u+x,g+x,o+x"},
+            "copy": {"src": "#{BBOT_TEMP}/massdns/bin/massdns", "dest": "#{BBOT_TOOLS}/", "mode": "u+x,g+x,o+x"},
         },
     ]
 ~~~
@@ -360,11 +366,11 @@ black .
 If you run into a `ModuleNotFoundError`, try running your `bbot` command again with `--force-deps`. This will repair your modules' Python dependencies.
 
 ## Regenerate Config
-BBOT is updated frequently, so as a troubleshooting step it is sometimes useful to clear out your older configs and let BBOT generate new ones. This will ensure that new defaults are property updated, etc.
+As a troubleshooting step it is sometimes useful to clear out your older configs and let BBOT generate new ones. This will ensure that new defaults are property restored, etc.
 ~~~bash
 # make a backup of the old configs
 mv ~/.config/bbot ~/.config/bbot.bak
 
 # generate new configs
-bbot --help
+bbot
 ~~~
