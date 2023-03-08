@@ -247,7 +247,7 @@ class MyModule(BaseModule):
     ...
     deps_pip = ["beautifulsoup4"]
     deps_apt = ["chromium-browser"]
-        deps_ansible = [
+    deps_ansible = [
         {
             "name": "install dev tools",
             "package": {"name": ["gcc", "git", "make"], "state": "present"},
