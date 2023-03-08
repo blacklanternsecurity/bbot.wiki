@@ -1,24 +1,4 @@
-# Installation
-
-## Pip
-~~~bash
-pip install bbot
-
-bbot --help
-~~~
-Prerequisites: 
-- Python 3.9 or newer MUST be installed
-
-## Docker
-~~~bash
-git clone https://github.com/blacklanternsecurity/bbot && cd bbot
-docker build . -t bbot
-docker run bbot --help
-
-# note: alternatively there is a helper script that will automatically map docker volumes to persist your BBOT scan data:
-./bbot-docker.sh --help
-~~~
-## Troubleshooting
+# Installation troubleshooting
 - `Fatal error from pip prevented installation.`
 - `ERROR: No matching distribution found for bbot`
 - `bash: /home/user/.local/bin/bbot: /home/user/.local/pipx/venvs/bbot/bin/python: bad interpreter`
@@ -54,44 +34,6 @@ If you installed BBOT with `pipx` (change `python3.10` to your version):
 git clone https://github.com/blacklanternsecurity/bbot-module-playground ~/.local/pipx/venvs/bbot/lib/python3.10/site-packages/bbot/modules/playground
 ~~~
 
-# Running a Scan
-
-## On the Command Line
-~~~bash
-# list modules
-bbot -l
-
-# subdomain enumeration
-bbot --flags subdomain-enum --modules httpx --targets evilcorp.com
-
-# passive only
-bbot --flags passive --targets evilcorp.com
-
-# web screenshots with gowitness
-bbot -m naabu httpx gowitness --name my_scan --output-dir . -t evilcorp.com 1.2.3.4/28 4.3.2.1 targets.txt
-
-# web spider (search for emails, etc.)
-bbot -m httpx -c web_spider_distance=2 -t www.evilcorp.com
-~~~
-
-## As a Python Library
-~~~python
-from bbot.scanner import Scanner
-
-# this will prompt for a sudo password on first run
-# if you prefer, you can export BBOT_SUDO_PASS instead
-scan = Scanner("evilcorp.com", "1.2.3.0/24", modules=["naabu"], output_modules=["json"])
-scan.start()
-~~~
-
-## Note on the `httpx` Module
-
-Running a BBOT scan is as simple as specifying a target and a list of modules.
-
-However there is **one module** that's **especially important**, and that's `httpx`. BBOT's `httpx` module is the core of its web capability and used heavily by other modules. `httpx` is responsible for visiting webpages and verifying the validity of URLS. For this reason, if you want to run any web-related module, e.g. `wappalyzer`, `gowitness`, `nuclei`, etc., you'll need to enable `httpx` as well.
-
-`httpx` is especially powerful because it enables other BBOT modules (like `excavate`) to passively parse web pages for goodies like cleartext passwords, emails, subdomains, etc.
-
 # Tips and Tricks
 
 ## Change Verbosity During Scan
@@ -108,6 +50,12 @@ In cases where you already have a list of discovered targets (e.g. URLs), you ma
 ~~~bash
 bbot -m httpx gowitness wappalyzer -t urls.txt -c dns_resolution=false
 ~~~
+
+
+## Note on the `httpx` Module
+
+BBOT uses ProjectDiscovery's [`httpx`](https://github.com/projectdiscovery/httpx) to visit webpages. `httpx` is especially powerful because it enables other BBOT modules (like `excavate`) to passively parse web pages for goodies like cleartext passwords, emails, subdomains, etc.
+
 
 # YAML Config Reference
 
