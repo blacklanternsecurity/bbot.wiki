@@ -39,7 +39,7 @@ git clone https://github.com/blacklanternsecurity/bbot-module-playground ~/.loca
 ## Change Verbosity During Scan
 Press enter during a BBOT scan to change the log level. This will allow you to see debugging messages, etc.
 
-## Only Show In-scope Items
+## Display More Scan Data
 By default, BBOT only shows in-scope data. If you only want to see everything that BBOT is doing internally (such as DNS resolution, etc.), you can increase `scope_report_distance` in the config or on the command line like so:
 ~~~bash
 bbot -f subdomain-enum -t evilcorp.com -c scope_report_distance=3
