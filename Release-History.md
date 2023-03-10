@@ -3,7 +3,7 @@ March 10, 2023
 
 **New Modules**:
 
-- [Badsecrets](https://github.com/blacklanternsecurity/badsecrets) (blacklist3r but better!)
+- [Badsecrets](https://github.com/blacklanternsecurity/badsecrets) ([blacklist3r](https://github.com/NotSoSecure/Blacklist3r) but better!)
 - Subdomain Hijacking (uses [can-i-take-over-xyz](https://github.com/EdOverflow/can-i-take-over-xyz))
 - [WafW00f](https://github.com/EnableSecurity/wafw00f)
 - [Fingerprintx](https://github.com/praetorian-inc/fingerprintx)
@@ -14,7 +14,7 @@ March 10, 2023
 
 **New Features**:
 
-- Automatic tagging of cloud resources
+- Automatic tagging of cloud resources (with [cloudcheck](https://github.com/blacklanternsecurity/cloudcheck))
 - Significant performance increases
 - Bug fixes
 - Better tests + code coverage
