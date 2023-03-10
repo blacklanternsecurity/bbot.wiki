@@ -3,6 +3,8 @@
 ## Change Verbosity During Scan
 Press enter during a BBOT scan to change the log level. This will allow you to see debugging messages, etc.
 
+![verbose_toggle](https://user-images.githubusercontent.com/20261699/224358855-9411cdc6-68a9-4cc4-828f-e30e4766101a.gif)
+
 ## Display More Scan Data
 By default, BBOT only shows in-scope data. If you only want to see everything that BBOT is doing internally (such as DNS resolution, etc.), you can increase `scope_report_distance` in the config or on the command line like so:
 ~~~bash
