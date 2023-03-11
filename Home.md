@@ -6,7 +6,7 @@ Press enter during a BBOT scan to change the log level. This will allow you to s
 ![verbose_toggle](https://user-images.githubusercontent.com/20261699/224358855-9411cdc6-68a9-4cc4-828f-e30e4766101a.gif)
 
 ## Display More Scan Data
-By default, BBOT only outputs in-scope events (with a few exceptions for storage buckets, vulnerabilities, etc.). If you only want to see all the events that BBOT is emitting internally (such as for DNS resolution, etc.), you can increase `scope_report_distance` in the config or on the command line like so:
+By default, BBOT only outputs in-scope events (with a few exceptions for storage buckets, vulnerabilities, etc.). If you want to see all the events that BBOT is emitting internally (such as for DNS resolution, etc.), you can increase `scope_report_distance` in the config or on the command line like so:
 ~~~bash
 bbot -f subdomain-enum -t evilcorp.com -c scope_report_distance=3
 ~~~
