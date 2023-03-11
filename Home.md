@@ -273,7 +273,7 @@ ptrs = self.helpers.resolve("8.8.8.8")
 
 # Execute a shell command
 process = self.helpers.run(["ls", "-lah"])
-log.info(process.stdout)
+self.info(process.stdout)
 
 # Use the shared thread pool
 # limit threads by setting self.config.max_threads
@@ -286,7 +286,7 @@ for future in self.helpers.as_completed(futures):
     url = futures[future]
     response = future.result()
     if getattr(response, "status_code", 0) == 200:
-        log.success(f"Found URL: {url}")
+        self.success(f"Found URL: {url}")
 
 # Access the global word cloud
 # The word cloud contains commonly-encountered words from the scan
